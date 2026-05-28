@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= resource.title %> - Chemistry Archive</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="brand-nav-row">
+          <div class="brand">
+            <div class="brand-mark"><span>🐍</span></div>
+            <span>Comp Sci High</span>
+          </div>
+          <nav class="site-nav">
+            <a href="/">Home</a>
+            <a href="/featured">Featured</a>
+            <a href="/recent">Recent</a>
+            <a href="/resources/new">Add Resource</a>
+          </nav>
+        </div>
+        <a class="button" href="/">Back to Archive</a>
+      </div>
+      <div class="container hero">
+        <h1><%= resource.title %></h1>
+        <p>Detailed chemistry resource information, curated for units, topics, and review.</p>
+      </div>
+    </header>
+
+    <main class="container detail-page">
+      <div class="resource-detail">
+        <p class="meta"><strong>Author:</strong> <%= resource.author %></p>
+        <p class="meta"><strong>Topic:</strong> <%= resource.topic %></p>
+        <p class="meta"><strong>Uploaded:</strong> <%= new Date(resource.createdAt).toLocaleDateString() %></p>
+        <div class="resource-meta-row">
+          <p><strong>Favorites:</strong> <%= resource.favorites %></p>
+          <p><strong>Rating:</strong>
+            <%= resource.ratingCount ? resource.ratingAverage.toFixed(1) + " / 5 (" + resource.ratingCount + " reviews)" : "No ratings yet" %>
+          </p>
+          <p><strong>Featured:</strong> <%= resource.isFeatured ? "Yes" : "No" %></p>
+        </div>
+        <p><%= resource.description ? resource.description : "No description provided." %></p>
+        <% if (resource.link) { %>
+        <p><a class="button small" href="<%= resource.link %>" target="_blank" rel="noreferrer">Open Resource Link</a></p>
+        <% } %>
+      </div>
+
+      <div class="resource-actions">
+        <form action="/resources/<%= resource._id %>/favorite" method="POST">
+          <button class="button small" type="submit">Add Favorite</button>
+        </form>
+        <a class="button" href="/resources/<%= resource._id %>/edit">Edit</a>
+        <form action="/resources/<%= resource._id %>/delete" method="POST" onsubmit="return confirm('Delete this resource?');">
+          <button class="button danger" type="submit">Delete</button>
+        </form>
+      </div>
+
+      <section class="section-block comment-panel">
+        <div class="section-heading">
+          <div>
+            <h2>Student Reviews</h2>
+            <p>Share your feedback or rate this resource.</p>
+          </div>
+        </div>
+        <% if (resource.comments.length) { %>
+          <% resource.comments.slice().reverse().forEach((comment) => { %>
+            <div class="comment-card">
+              <h3><%= comment.name %></h3>
+              <p><strong>Rating:</strong> <%= comment.rating ? comment.rating + " / 5" : "No rating" %></p>
+              <p><%= comment.text %></p>
+              <p class="meta"><%= new Date(comment.createdAt).toLocaleDateString() %></p>
+            </div>
+          <% }); %>
+        <% } else { %>
+          <div class="comment-card">
+            <p>No reviews yet. Be the first to add one.</p>
+          </div>
+        <% } %>
+
+        <form action="/resources/<%= resource._id %>/comment" method="POST" class="comment-form">
+          <label>
+            Name (optional)
+            <input type="text" name="name" placeholder="e.g. Taylor" />
+          </label>
+          <label>
+            Rating
+            <select name="rating">
+              <option value="">Select a rating</option>
+              <option value="5">5 - Excellent</option>
+              <option value="4">4 - Great</option>
+              <option value="3">3 - Good</option>
+              <option value="2">2 - Fair</option>
+              <option value="1">1 - Needs improvement</option>
+            </select>
+          </label>
+          <label>
+            Comment
+            <textarea name="comment" rows="4" required></textarea>
+          </label>
+          <button class="button" type="submit">Post Review</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

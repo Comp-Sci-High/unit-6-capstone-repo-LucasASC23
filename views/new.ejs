@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add New Resource</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="brand-nav-row">
+          <div class="brand">
+            <div class="brand-mark"><span>🐍</span></div>
+            <span>Comp Sci High</span>
+          </div>
+          <nav class="site-nav">
+            <a href="/">Home</a>
+            <a href="/featured">Featured</a>
+            <a href="/recent">Recent</a>
+            <a href="/resources/new">Add Resource</a>
+          </nav>
+        </div>
+        <a class="button" href="/">Back to Archive</a>
+      </div>
+      <div class="container hero">
+        <h1>Submit a New Resource</h1>
+        <p>Share your chemistry notes, study guides, or review materials with the next generation of students.</p>
+      </div>
+    </header>
+
+    <main class="container form-page">
+      <form action="/resources" method="POST" class="resource-form">
+        <label>
+          Title
+          <input type="text" name="title" required />
+        </label>
+        <label>
+          Author
+          <input type="text" name="author" required />
+        </label>
+        <label>
+          Topic / Unit
+          <input type="text" name="topic" required />
+        </label>
+        <label>
+          Description
+          <textarea name="description" rows="4"></textarea>
+        </label>
+        <label>
+          Resource link (optional)
+          <input type="url" name="link" placeholder="https://example.com" />
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" name="isFeatured" />
+          Mark this resource as featured
+        </label>
+        <button type="submit" class="button">Submit Resource</button>
+      </form>
+    </main>
+  </body>
+</html>

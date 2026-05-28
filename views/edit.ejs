@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Resource</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="brand-nav-row">
+          <div class="brand">
+            <div class="brand-mark"><span>🐍</span></div>
+            <span>Comp Sci High</span>
+          </div>
+          <nav class="site-nav">
+            <a href="/">Home</a>
+            <a href="/featured">Featured</a>
+            <a href="/recent">Recent</a>
+            <a href="/resources/new">Add Resource</a>
+          </nav>
+        </div>
+        <a class="button" href="/resources/<%= resource._id %>">Back to Details</a>
+      </div>
+      <div class="container hero">
+        <h1>Edit Resource</h1>
+        <p>Update the resource details to keep study materials accurate and easy to use.</p>
+      </div>
+    </header>
+
+    <main class="container form-page">
+      <form action="/resources/<%= resource._id %>/update" method="POST" class="resource-form">
+        <label>
+          Title
+          <input type="text" name="title" value="<%= resource.title %>" required />
+        </label>
+        <label>
+          Author
+          <input type="text" name="author" value="<%= resource.author %>" required />
+        </label>
+        <label>
+          Topic / Unit
+          <input type="text" name="topic" value="<%= resource.topic %>" required />
+        </label>
+        <label>
+          Description
+          <textarea name="description" rows="4"><%= resource.description %></textarea>
+        </label>
+        <label>
+          Resource link (optional)
+          <input type="url" name="link" value="<%= resource.link %>" />
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" name="isFeatured" <%= resource.isFeatured ? "checked" : "" %> />
+          Feature this resource
+        </label>
+        <button type="submit" class="button">Save Changes</button>
+      </form>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "chemistry-resource-archive",
+  "version": "1.0.0",
+  "description": "Capstone project backend for a Chemistry Resource Archive website",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "ejs": "^5.0.2",
+    "express": "^5.2.1",
+    "mongoose": "^9.6.2"
+  }
+}
